@@ -52,7 +52,5 @@ dependencies {
     implementation 'com.vanniktech:android-image-cropper:4.7.0'
     // https://github.com/square/picasso
     implementation 'com.squareup.picasso:picasso:2.8'
-    // https://github.com/AAkira/ExpandableLayout
-//    implementation 'com.github.aakira:expandable-layout:1.6.0@aar'
 
 }

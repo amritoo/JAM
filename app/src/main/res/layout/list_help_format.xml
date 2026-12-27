@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/colorAccent">
@@ -9,7 +8,7 @@
         android:id="@+id/question_textView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/activity_vertical_margin"
+        android:layout_marginVertical="@dimen/activity_vertical_margin"
         android:layout_marginStart="@dimen/activity_horizontal_margin"
         android:layout_alignParentTop="true"
         android:layout_alignParentStart="true"
@@ -32,28 +31,16 @@
             android:background="@drawable/triangle" />
     </RelativeLayout>
 
-<!--    <com.github.aakira.expandablelayout.ExpandableLinearLayout-->
-<!--        android:id="@+id/help_expandableLayout"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginTop="@dimen/activity_vertical_margin"-->
-<!--        android:layout_below="@id/question_textView"-->
-<!--        android:layout_alignParentStart="true"-->
-<!--        android:layout_alignParentEnd="true"-->
-<!--        android:orientation="vertical"-->
-<!--        app:ael_duration="100"-->
-<!--        app:ael_expanded="false"-->
-<!--        android:background="?attr/colorSurface">-->
-
-<!--        <com.google.android.material.textview.MaterialTextView-->
-<!--            android:id="@+id/answer_textView"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginStart="@dimen/activity_horizontal_margin"-->
-<!--            android:layout_centerInParent="true"-->
-<!--            android:padding="@dimen/margin_medium"-->
-<!--            android:text="@string/placeholder_text_answer"-->
-<!--            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" />-->
-<!--    </com.github.aakira.expandablelayout.ExpandableLinearLayout>-->
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/answer_textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/question_textView"
+        android:background="?attr/colorSurface"
+        android:paddingVertical="@dimen/margin_medium"
+        android:paddingHorizontal="@dimen/activity_horizontal_margin"
+        android:text="@string/placeholder_text_answer"
+        android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
+        android:visibility="gone" />
 
 </RelativeLayout>

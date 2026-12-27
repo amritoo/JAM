@@ -56,7 +56,7 @@ You can set a picture, username, about, work, address and date of birth.
 |---|---|
 | Profile | Opens your profile. Hidden when you open Settings from offline mode |
 | Theme | Switches between light and dark, and remembers your choice |
-| Help | Opens the Help screen, which is [currently empty](LIMITATIONS.md#known-bugs) |
+| Help | Opens a list of common questions. Tap one to show or hide its answer |
 | Contact us | Shows how to reach the JAM team |
 
 ## Input limits

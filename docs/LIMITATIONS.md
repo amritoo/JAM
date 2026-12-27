@@ -33,7 +33,6 @@ Known limits and problems, based on reading the code in December 2026. Most have
 
 | Problem | Where |
 |---|---|
-| The Help screen is empty and its back arrow does nothing, because the code that fills it is commented out | [`HelpActivity`](../app/src/main/java/app/jam/jam/help/HelpActivity.java) |
 | "At most N characters" errors show an internal ID instead of the limit | [`UpdateProfileActivity`](../app/src/main/java/app/jam/jam/profile/UpdateProfileActivity.java) |
 | Uploaded pictures are not resized, so large ones use more data. The intended 256 px limit (`upload_picture_size`) is not applied | `UpdateProfileActivity`, [`OnlineChatActivity`](../app/src/main/java/app/jam/jam/online/OnlineChatActivity.java) |
 | Chat pictures are named by date and time to the second, so two uploaded in the same second can overwrite each other | `OnlineChatActivity` |
@@ -51,6 +50,6 @@ Known limits and problems, based on reading the code in December 2026. Most have
 
 1. Review the Firebase security rules.
 2. Add real encryption, and use secure Bluetooth sockets.
-3. Restore the Help screen and fix the other bugs above.
+3. Fix the known bugs above.
 4. Raise the target Android version, and test Bluetooth permissions and screen layouts.
 5. Add tests, then move Firebase code out of the screens gradually.
