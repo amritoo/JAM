@@ -8,7 +8,6 @@ android {
     defaultConfig {
         applicationId "app.jam.jam"
         minSdkVersion 23
-        //noinspection OldTargetApi
         targetSdkVersion 30
         versionCode 1
         versionName '1.0'
