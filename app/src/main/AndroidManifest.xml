@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.jam.jam">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Permission required -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -51,7 +50,7 @@
         <activity android:name=".about.AboutActivity" />
 
         <activity
-            android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
+            android:name="com.canhub.cropper.CropImageActivity"
             android:theme="@style/Base.Theme.AppCompat" /> <!-- For image cropping -->
 
     </application>

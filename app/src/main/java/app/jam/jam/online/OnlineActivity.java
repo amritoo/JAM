@@ -173,41 +173,34 @@ public class OnlineActivity extends AppCompatActivity {
         mToolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
-                switch (item.getItemId()) {
-                    case R.id.online_requests:
-                        goToRequests();
-                        break;
-                    case R.id.online_my_profile:
-                        goToProfileActivity();
-                        break;
-                    case R.id.online_go_offline:
-                        goToOfflineActivity();
-                        break;
-                    case R.id.online_settings:
-                        goToSettingsActivity();
-                        break;
-                    case R.id.online_help:
-                        goToHelpActivity();
-                        break;
-                    case R.id.online_about:
-                        goToAboutActivity();
-                        break;
-                    case R.id.online_logout:
-                        new MaterialAlertDialogBuilder(OnlineActivity.this)
-                                .setTitle(R.string.title_text_confirmation)
-                                .setMessage(R.string.message_logout_confirmation)
-                                .setIcon(R.drawable.ic_warning_24)
-                                .setPositiveButton(R.string.button_text_yes, new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        logoutUser();
-                                    }
-                                })
-                                .setNeutralButton(R.string.button_text_no, null)
-                                .show();
-                        break;
-                    default:
-                        return false;
+                int itemId = item.getItemId();
+                if (itemId == R.id.online_requests) {
+                    goToRequests();
+                } else if (itemId == R.id.online_my_profile) {
+                    goToProfileActivity();
+                } else if (itemId == R.id.online_go_offline) {
+                    goToOfflineActivity();
+                } else if (itemId == R.id.online_settings) {
+                    goToSettingsActivity();
+                } else if (itemId == R.id.online_help) {
+                    goToHelpActivity();
+                } else if (itemId == R.id.online_about) {
+                    goToAboutActivity();
+                } else if (itemId == R.id.online_logout) {
+                    new MaterialAlertDialogBuilder(OnlineActivity.this)
+                            .setTitle(R.string.title_text_confirmation)
+                            .setMessage(R.string.message_logout_confirmation)
+                            .setIcon(R.drawable.ic_warning_24)
+                            .setPositiveButton(R.string.button_text_yes, new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    logoutUser();
+                                }
+                            })
+                            .setNeutralButton(R.string.button_text_no, null)
+                            .show();
+                } else {
+                    return false;
                 }
                 return true;
             }

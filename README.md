@@ -1,42 +1,86 @@
 # JAM
-This is an android based messaging application that works both online and offline. The JAM app can send messages in a short time to the target device and thus, provides instant messaging features in both Online and Offline modes. Users do not need to start another app and waste their valuable time. They can swap between change Online and Offline modes as needed instantly. The main aim was to provide modern up-to-date functionalities in a single application that makes it user friendly.
 
-## Features
-Here we can see some of the prime features of JAM app below: <br>
+JAM is an Android messaging app that works both online and offline. Online, you can send text and pictures to your contacts anywhere through Firebase. Offline, you can chat with a nearby device over Bluetooth, without an account or internet connection.
 
-- Users can Register and Login.
-- Users can update their profile and change password.
-- They can send messages both Online and Offline.
-- In Online, they can send message and pictures globally.
-- In Offline, they can send message in a short distance. They do not need to have an account to use this feature.
-- Each message will be encrypted so there is no risk of data exposure or man in the middle attack.
-- Provides fast swapping between Online and Offline modes.
-- Takes less memory to run.
+> **Note:** JAM does not encrypt messages itself yet, so avoid using it for sensitive conversations. See [Limitations](docs/LIMITATIONS.md).
 
-![JAM](https://github.com/roypriyanka7/JAM/blob/dev/jam.png) <br>
+## Screenshots
 
-## Tools and Technology
+![Five JAM screens: sign in, offline device list, offline chat, profile, and the online Explore tab](jam.png)
 
-- Android Studio
-- Android Virtual Device (AVD)
+*From left to right: sign in, offline devices, offline chat, profile and Explore.*
+
+## Documentation
+
+- [Features and options](docs/FEATURES.md)
+- [How it works](docs/HOW_IT_WORKS.md)
+- [Limitations](docs/LIMITATIONS.md)
+
+## Install the app
+
+The v1.0.6 APK needs Android 6.0 (API 23) or later. Builds from the current source need Android 7.0 (API 24) or later. Download the APK from the [v1.0.6 release](https://github.com/amritoo/JAM/releases/tag/v1.0.6) and open it on your phone.
+
+## Set up the project
+
+### Requirements
+
+- A recent version of [Android Studio](https://developer.android.com/studio) that supports Android Gradle Plugin 9.4
+- JDK 17 or newer (tested with JDK 21)
+- Android SDK Platform 37
+- A phone or emulator with Android 7.0 or later. Offline chat needs two physical phones with Bluetooth.
+
+### Steps
+
+1. Clone the repository:
+
+   ```shell
+   git clone https://github.com/amritoo/JAM.git
+   ```
+
+2. Open the `JAM` folder in Android Studio.
+3. In the Gradle settings, set **Gradle JDK** to JDK 17 or newer.
+4. Let Gradle sync, and install any SDK packages it asks for.
+
+### Use your own Firebase project (optional)
+
+The repository includes a `google-services.json` that points to the JAM team's Firebase project. To use your own:
+
+1. Create a project in the [Firebase console](https://console.firebase.google.com/) and add an Android app with the package name `app.jam.jam`.
+2. Turn on **Email/Password** sign-in, **Realtime Database** and **Storage**. Storage may require a paid plan.
+3. Set security rules for the database and storage. They are not included in this repository.
+4. Download `google-services.json` and replace [`app/google-services.json`](app/google-services.json).
+5. Create an admin account in your project, then put its user ID in `CHILD_ADMIN_USER_ID` in [`Constants.java`](app/src/main/java/app/jam/jam/data/Constants.java). New users get this account as their first contact.
+
+## Run the project
+
+**From Android Studio:** connect a phone with USB debugging on, or start an emulator, then press **Run**.
+
+**From a terminal:** set `JAVA_HOME` to JDK 17 or newer and `ANDROID_HOME` to your Android SDK folder. Then build and install on the connected device:
+
+```shell
+# Windows
+.\gradlew.bat installDebug
+
+# macOS or Linux
+sh gradlew installDebug
+```
+
+To only build the APK, use `assembleDebug` instead. The file is saved in `app/build/outputs/apk/debug/`.
+
+### Try offline chat
+
+1. Install JAM on two phones and turn on Bluetooth.
+2. On both, choose **Start in offline mode instead** and allow location access.
+3. Tap **Make discoverable** on one phone and **Scan** on the other. Pairing the phones first makes them easier to find.
+4. On each phone, tap the other one in the list. Start chatting when the status shows **Connected**.
+
+## Built with
+
+- Java and XML layouts
 - Firebase Authentication, Realtime Database and Storage
-- Android Image Cropper
 - Bluetooth Classic
+- [FirebaseUI](https://github.com/firebase/FirebaseUI-Android), [Picasso](https://github.com/square/picasso), [Android Image Cropper](https://github.com/CanHub/Android-Image-Cropper) and [CircleImageView](https://github.com/hdodenhof/CircleImageView)
 
-## Language and database
+## Contributing
 
-- [x] Java
-- [x] XML (eXtensible Markup Language)
-- [x] Firebase Realtime Database (Firebase).
-
-## Requirements
-
-- Hardware Requirements
-  - Processor: Quad-core 1.3 GHz (Recommended – Octa-core 1.4 GHz)
-  - RAM: 1 GB (Recommended – 2 GB).
-  - Storage: 8 GB (Recommended – 32 GB).<br>
-- Software Requirements
-  - Operating system: Android Marshmallow v6.0, API level 23 (Recommended - Android R v11, API level 30).
-
-## How to install
-Download the apk file from [here](https://github.com/amritoo/JAM/releases/tag/v1.0.6) and install it on an android device.
+Issues and pull requests are welcome. The [suggested improvements](docs/LIMITATIONS.md#suggested-order-of-improvements) are a good place to start.
