@@ -132,21 +132,17 @@ public class OfflineActivity extends AppCompatActivity {
         mToolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
-                switch (item.getItemId()) {
-                    case R.id.offline_go_online:
-                        goToLoginActivity();
-                        break;
-                    case R.id.offline_settings:
-                        goToSettingsActivity();
-                        break;
-                    case R.id.offline_help:
-                        goToHelpActivity();
-                        break;
-                    case R.id.offline_about:
-                        goToAboutActivity();
-                        break;
-                    default:
-                        return false;
+                int itemId = item.getItemId();
+                if (itemId == R.id.offline_go_online) {
+                    goToLoginActivity();
+                } else if (itemId == R.id.offline_settings) {
+                    goToSettingsActivity();
+                } else if (itemId == R.id.offline_help) {
+                    goToHelpActivity();
+                } else if (itemId == R.id.offline_about) {
+                    goToAboutActivity();
+                } else {
+                    return false;
                 }
                 return true;
             }

@@ -10,8 +10,8 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.tasks.OnFailureListener;
@@ -32,7 +32,9 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 import com.squareup.picasso.Picasso;
-import com.canhub.cropper.CropImage;
+import com.canhub.cropper.CropImageContract;
+import com.canhub.cropper.CropImageContractOptions;
+import com.canhub.cropper.CropImageOptions;
 import com.canhub.cropper.CropImageView;
 
 import java.util.Objects;
@@ -63,6 +65,9 @@ public class UpdateProfileActivity extends AppCompatActivity {
 
     private User mOldUser;
     private Uri mImageUri;
+
+    private final ActivityResultLauncher<CropImageContractOptions> mCropImageLauncher =
+            registerForActivityResult(new CropImageContract(), this::onImageCropped);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -406,33 +411,32 @@ public class UpdateProfileActivity extends AppCompatActivity {
     }
 
     /**
-     * This method starts a {@link CropImage#activity()} to get selected image from user and crop it.
+     * This method starts a {@link CropImageContract} to get selected image from user and crop it.
      */
     private void selectPicture() {
-        CropImage.activity()
-                .setGuidelines(CropImageView.Guidelines.ON)
-                .setActivityTitle(getString(R.string.title_text_select_picture))
-                .setCropShape(CropImageView.CropShape.OVAL)
-                .setAspectRatio(1, 1)
-                .setCropMenuCropButtonTitle(getString(R.string.title_text_done))
-                .setRequestedSize(R.integer.upload_picture_size, R.integer.upload_picture_size)
-                .setCropMenuCropButtonIcon(R.drawable.ic_check_24)
-                .start(this);
+        CropImageOptions options = new CropImageOptions();
+        options.guidelines = CropImageView.Guidelines.ON;
+        options.activityTitle = getString(R.string.title_text_select_picture);
+        options.cropShape = CropImageView.CropShape.OVAL;
+        options.fixAspectRatio = true;
+        options.aspectRatioX = 1;
+        options.aspectRatioY = 1;
+        options.cropMenuCropButtonTitle = getString(R.string.title_text_done);
+        options.cropMenuCropButtonIcon = R.drawable.ic_check_24;
+        mCropImageLauncher.launch(new CropImageContractOptions(null, options));
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
-            CropImage.ActivityResult result = CropImage.getActivityResult(data);
-            assert result != null;
-            if (resultCode == RESULT_OK) {
-                mImageUri = result.getUriContent();
-                mProfileImageView.setImageURI(mImageUri);
-            } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
-                Log.e(TAG, "CropImage:failure", result.getError());
-            }
-        } else {
-            super.onActivityResult(requestCode, resultCode, data);
+    /**
+     * Called when the user finishes or cancels cropping a picture.
+     *
+     * @param result the result of {@link CropImageContract}
+     */
+    private void onImageCropped(CropImageView.CropResult result) {
+        if (result.isSuccessful()) {
+            mImageUri = result.getUriContent();
+            mProfileImageView.setImageURI(mImageUri);
+        } else if (result.getError() != null) {
+            Log.e(TAG, "CropImage:failure", result.getError());
         }
     }
 

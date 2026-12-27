@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -35,7 +36,9 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 import com.squareup.picasso.Picasso;
-import com.canhub.cropper.CropImage;
+import com.canhub.cropper.CropImageContract;
+import com.canhub.cropper.CropImageContractOptions;
+import com.canhub.cropper.CropImageOptions;
 import com.canhub.cropper.CropImageView;
 
 import java.util.ArrayList;
@@ -77,6 +80,9 @@ public class OnlineChatActivity extends AppCompatActivity {
     private int count;
     private OnlineChatAdapter mOnlineChatAdapter;
     private boolean mConnected = false;
+
+    private final ActivityResultLauncher<CropImageContractOptions> mCropImageLauncher =
+            registerForActivityResult(new CropImageContract(), this::onImageCropped);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -215,30 +221,26 @@ public class OnlineChatActivity extends AppCompatActivity {
         mToolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
-                switch (item.getItemId()) {
-                    case R.id.online_chat_profile:
-                        goToProfileView();
-                        break;
-                    case R.id.online_chat_unFriend:
-                        new MaterialAlertDialogBuilder(OnlineChatActivity.this)
-                                .setTitle(R.string.title_text_confirmation)
-                                .setMessage(R.string.message_remove_contact_confirmation)
-                                .setIcon(R.drawable.ic_warning_24)
-                                .setPositiveButton(R.string.button_text_ok, new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        unFriendContact();
-                                    }
-                                })
-                                .setNeutralButton(R.string.button_text_cancel, null)
-                                .show();
-
-                        break;
-                    case R.id.online_chat_help:
-                        goToHelpActivity();
-                        break;
-                    default:
-                        return false;
+                int itemId = item.getItemId();
+                if (itemId == R.id.online_chat_profile) {
+                    goToProfileView();
+                } else if (itemId == R.id.online_chat_unFriend) {
+                    new MaterialAlertDialogBuilder(OnlineChatActivity.this)
+                            .setTitle(R.string.title_text_confirmation)
+                            .setMessage(R.string.message_remove_contact_confirmation)
+                            .setIcon(R.drawable.ic_warning_24)
+                            .setPositiveButton(R.string.button_text_ok, new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    unFriendContact();
+                                }
+                            })
+                            .setNeutralButton(R.string.button_text_cancel, null)
+                            .show();
+                } else if (itemId == R.id.online_chat_help) {
+                    goToHelpActivity();
+                } else {
+                    return false;
                 }
                 return true;
             }
@@ -338,28 +340,24 @@ public class OnlineChatActivity extends AppCompatActivity {
      * This method sends an image message to {@link FirebaseDatabase}.
      */
     private void sendImageMessage() {
-        CropImage.activity()
-                .setGuidelines(CropImageView.Guidelines.ON)
-                .setActivityTitle(getString(R.string.title_text_select_picture))
-                .setCropMenuCropButtonTitle(getString(R.string.title_text_done))
-                .setRequestedSize(R.integer.upload_picture_size, R.integer.upload_picture_size)
-                .setCropMenuCropButtonIcon(R.drawable.ic_check_24)
-                .start(this);
+        CropImageOptions options = new CropImageOptions();
+        options.guidelines = CropImageView.Guidelines.ON;
+        options.activityTitle = getString(R.string.title_text_select_picture);
+        options.cropMenuCropButtonTitle = getString(R.string.title_text_done);
+        options.cropMenuCropButtonIcon = R.drawable.ic_check_24;
+        mCropImageLauncher.launch(new CropImageContractOptions(null, options));
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
-            CropImage.ActivityResult result = CropImage.getActivityResult(data);
-            assert result != null;
-            if (resultCode == RESULT_OK) {
-                Uri imageUri = result.getUriContent();
-                uploadAndSendImageToDatabase(imageUri);
-            } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
-                Log.e(TAG, "CropImage:failure", result.getError());
-            }
-        } else {
-            super.onActivityResult(requestCode, resultCode, data);
+    /**
+     * Called when the user finishes or cancels cropping a picture.
+     *
+     * @param result the result of {@link CropImageContract}
+     */
+    private void onImageCropped(CropImageView.CropResult result) {
+        if (result.isSuccessful()) {
+            uploadAndSendImageToDatabase(result.getUriContent());
+        } else if (result.getError() != null) {
+            Log.e(TAG, "CropImage:failure", result.getError());
         }
     }
 
